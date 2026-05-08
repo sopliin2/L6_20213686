@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{index.html :: header( title = 'Clientes')}"></head>
+    <body>
+        <div class="container">
+            <nav th:replace="~{index.html :: navbar( active = 'Customer')}"></nav>
+            <div class="row mb-4">
+                <div class="col-md-6 offset-md-3">
+                    <h2>Editar Cliente</h2>
+                    <hr/>
+                    <form th:action="@{'/customer/save'}" method="post" th:object="${customer}">
+                        <input th:field="*{id}" type="hidden"/>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-control" th:field="*{name}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Documento</label>
+                            <input type="text" class="form-control" th:field="*{document}"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tipo de Documento</label>
+                            <input type="text" class="form-control" th:field="*{document_type}"/>
+                        </div>
+                        <a th:href="@{'/customer'}" class="btn btn-danger">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Actualizar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <script th:replace="~{index.html :: footer-bootstrap}"></script>
+    </body>
+</html>
